@@ -13,6 +13,22 @@
 // 2
 
 // Write the classes Logger and OrderService here.
+class Logger{
+    log(text: string) {
+        console.log(`LOG: ${text}`)
+    }
+}
+class OrderService{
+    private _count = 0;
+    constructor(private logger: Logger) { }
+    create(id: number) {
+        this._count++;
+        this.logger.log(`Order ${id} created`);
+    }
+    get count() {
+        return this._count;
+    }
+}
 
 const orders = new OrderService(new Logger());
 

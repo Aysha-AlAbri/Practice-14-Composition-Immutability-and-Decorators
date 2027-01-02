@@ -14,7 +14,11 @@
 
 // Finish the decorator logged.
 function logged(method: (a: number, b: number) => number, context: ClassMethodDecoratorContext) {
-  return method;
+  return function (this: unknown, a: number, b: number): number {
+    console.log(`call ${String(context.name)}`);
+
+    return method.apply(this, [a, b]);
+  };
 }
 
 class Calculator {

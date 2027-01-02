@@ -21,6 +21,32 @@ interface User {
 }
 
 // Write the class UserLoader here.
+class UserLoader {
+  public errors: string[] = [];
+
+  constructor(private baseUrl: string) { }
+
+  async load(id: number): Promise<string> {
+    try {
+      const response = await fetch(`${this.baseUrl}/users/${id}`);
+
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+
+      const user: User = await response.json();
+
+      return user.name;
+
+    } catch (error) {
+      if (error instanceof Error) {
+        this.errors = [...this.errors, error.message];
+      }
+
+      return "unknown";
+    }
+  }
+}
 
 const loader = new UserLoader(API);
 

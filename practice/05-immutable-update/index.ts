@@ -25,6 +25,19 @@ const todos: Todo[] = [
 
 // Write the functions addTodo, toggle and remove here.
 // Each one returns a NEW array and does not change the old one.
+function addTodo(arr: Todo[], title: string): Todo[] {
+  return [...arr, { title, id: arr.length + 1, done: false }];
+}
+function toggle(arr: Todo[], id: number): Todo[] {
+  return arr.map(todo =>
+    todo.id === id
+      ? { ...todo, done: !todo.done }
+      : todo
+  );
+}
+function remove(arr: Todo[], id: number) {
+  return arr.filter(t => t.id !== id);
+}
 
 const added = addTodo(todos, "Sleep");
 const toggled = toggle(added, 1);

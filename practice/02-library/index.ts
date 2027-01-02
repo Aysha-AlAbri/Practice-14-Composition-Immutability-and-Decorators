@@ -20,6 +20,50 @@ interface Book {
 }
 
 // Write the classes BookStore and Library here.
+class BookStore {
+  private books: Book[] = [];
+
+  add(book: Book): void {
+    this.books.push(book);
+  }
+
+  find(title: string): Book | undefined {
+    return this.books.find(book => book.title === title);
+  }
+
+  all(): Book[] {
+    return this.books;
+  }
+}
+
+class Library {
+  constructor(private store: BookStore) { }
+
+  add(title: string): void {
+    this.store.add({
+      title: title,
+      borrowed: false
+    });
+  }
+
+  borrow(title: string): boolean {
+    const book = this.store.find(title);
+
+    if (!book || book.borrowed) {
+      return false;
+    }
+
+    book.borrowed = true;
+    return true;
+  }
+
+  available(): string[] {
+    return this.store
+      .all()
+      .filter(book => !book.borrowed)
+      .map(book => book.title);
+  }
+}
 
 const library = new Library(new BookStore());
 

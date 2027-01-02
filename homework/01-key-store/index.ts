@@ -18,6 +18,40 @@ interface KeyStore {
 }
 
 // Write the classes MemoryStore, LoggingStore and Settings here.
+class MemoryStore implements KeyStore {
+  private data = new Map<string, string>();
+
+  set(key: string, value: string): void {
+    this.data.set(key, value);
+  }
+
+  get(key: string): string | undefined {
+    return this.data.get(key);
+  }
+}
+class LoggingStore implements KeyStore {
+  constructor(private store: KeyStore) { }
+
+  set(key: string, value: string): void {
+    console.log(`save ${key}`);
+    this.store.set(key, value);
+  }
+
+  get(key: string): string | undefined {
+    return this.store.get(key);
+  }
+}
+class Settings {
+  constructor(private store: KeyStore) { }
+
+  setTheme(theme: string): void {
+    this.store.set("theme", theme);
+  }
+
+  get theme(): string {
+    return this.store.get("theme") ?? "light";
+  }
+}
 
 const settings = new Settings(new LoggingStore(new MemoryStore()));
 

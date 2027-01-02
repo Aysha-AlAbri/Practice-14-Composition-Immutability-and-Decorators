@@ -13,6 +13,10 @@
 const names: string[] = [];
 
 // Write the decorator register here.
+function register(target: Function, context: ClassDecoratorContext): void{
+    names.push(target.name);
+
+}
 
 @register
 class UserService {}

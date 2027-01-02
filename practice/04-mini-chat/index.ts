@@ -18,6 +18,34 @@ interface Formatter {
 }
 
 // Write the classes PlainFormatter, LoudFormatter and Chat here.
+class PlainFormatter implements Formatter{
+   format(author: string, text: string): string {
+     return `${author}: ${text}`;
+   }
+} 
+class LoudFormatter implements Formatter {
+  format(author: string, text: string): string {
+    return `${author}: ${text}`.toUpperCase();
+  }
+}
+  class Chat {
+    private _history: string[] = [];
+
+    constructor(private formatter: Formatter) { }
+
+    send(author: string, text: string): void {
+      this._history.push(this.formatter.format(author, text));
+    }
+
+    history(): string {
+      return this._history.join(" | ");
+    }
+
+    get count(): number {
+      return this._history.length;
+    }
+  }
+
 
 const plain = new Chat(new PlainFormatter());
 const loud = new Chat(new LoudFormatter());
