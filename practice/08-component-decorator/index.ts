@@ -18,6 +18,11 @@ interface Config {
 const registry = new Map<string, Config>();
 
 // Write the decorator component here.
+function component(config: Config) {
+  return function (target: Function, context: ClassDecoratorContext): void {
+    registry.set(target.name, config);
+  };
+}
 
 @component({ selector: "app-hello", template: "<h1>Hello</h1>" })
 class HelloComponent {}

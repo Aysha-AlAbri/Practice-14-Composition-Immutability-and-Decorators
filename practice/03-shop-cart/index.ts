@@ -13,6 +13,38 @@
 // 3
 
 // Write the classes PriceList and Cart here.
+class PriceList {
+    private prices: Record<string, number> = {};
+
+    set(name: string, price: number): void {
+        this.prices[name] = price;
+    }
+
+    get(name: string): number {
+        return this.prices[name] ?? 0;
+    }
+}
+
+class Cart {
+    private items: string[] = [];
+
+    constructor(private priceList: PriceList) { }
+
+    add(name: string): void {
+        this.items.push(name);
+    }
+
+    get total(): number {
+        return this.items.reduce(
+            (sum, name) => sum + this.priceList.get(name),
+            0
+        );
+    }
+
+    get count(): number {
+        return this.items.length;
+    }
+}
 
 const prices = new PriceList();
 prices.set("pen", 2);

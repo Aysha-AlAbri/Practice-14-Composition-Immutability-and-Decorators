@@ -24,8 +24,45 @@ interface User {
 }
 
 // Copy your class ApiClient from homework 03 here.
+class ApiClient {
+  constructor(private readonly baseUrl: string) { }
+
+  async get<T>(path: string): Promise<T> {
+    const response = await fetch(this.baseUrl + path);
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    return (await response.json()) as T;
+  }
+}
 
 // Write the class UserService here.
+class UserService {
+  private users: User[] = [];
+
+  constructor(private client: ApiClient) { }
+
+  async load(): Promise<void> {
+    this.users = await this.client.get<User[]>("/users");
+  }
+
+  get count(): number {
+    return this.users.length;
+  }
+
+  findById(id: number): User | undefined {
+    return this.users.find((user) => user.id === id);
+  }
+
+  search(text: string): User[] {
+    const query = text.toLowerCase();
+    return this.users.filter((user) =>
+      user.name.toLowerCase().includes(query)
+    );
+  }
+}
 
 const service = new UserService(new ApiClient(API));
 

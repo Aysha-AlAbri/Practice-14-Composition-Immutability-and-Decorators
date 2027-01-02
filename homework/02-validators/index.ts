@@ -19,6 +19,41 @@ interface Rule {
 }
 
 // Write the classes NotEmpty, MinLength, HasDigit and Validator here.
+class NotEmpty implements Rule {
+  message = "empty";
+
+  isValid(text: string): boolean {
+    return text.trim().length > 0;
+  }
+}
+
+class MinLength implements Rule {
+  message = "too short";
+
+  constructor(private min: number) { }
+
+  isValid(text: string): boolean {
+    return text.length >= this.min;
+  }
+}
+
+class HasDigit implements Rule {
+  message = "no digit";
+
+  isValid(text: string): boolean {
+    return /[0-9]/.test(text);
+  }
+}
+
+class Validator {
+  constructor(private rules: Rule[]) { }
+
+  check(text: string): string[] {
+    return this.rules
+      .filter((rule) => !rule.isValid(text))
+      .map((rule) => rule.message);
+  }
+}
 
 const validator = new Validator([new NotEmpty(), new MinLength(4), new HasDigit()]);
 
